@@ -1,200 +1,254 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>FFmpeg WASM MP4 → MP3 Converter</title>
-  <style>
-    /* Basic, functional styling */
-    body { 
-        font-family: Arial, sans-serif; 
-        padding: 20px; 
-        background-color: #f4f4f4;
-    }
-    h2 { color: #333; }
-    #status { 
-        font-weight: bold; 
-        margin: 10px 0;
-        color: #007bff;
-    }
-    #progressBar {
-        width: 100%;
-        height: 20px;
-        background-color: #ccc;
-        border-radius: 5px;
-        margin-bottom: 10px;
-    }
-    #progressFill {
-        height: 100%;
-        width: 0%;
-        background-color: #28a745;
-        border-radius: 5px;
-        transition: width 0.3s;
-    }
-    #log { 
-        white-space: pre; 
-        background: #eee; 
-        padding: 10px; 
-        margin-top: 20px; 
-        border: 1px solid #ddd;
-        max-height: 200px;
-        overflow-y: scroll;
-    }
-    button {
-        padding: 8px 15px;
-        font-size: 16px;
-        cursor: pointer;
-        border: none;
-        border-radius: 4px;
-        margin-left: 10px;
-        transition: background-color 0.2s;
-        background-color: #007bff;
-        color: white;
-    }
-    button:hover:not(:disabled) {
-        background-color: #0056b3;
-    }
-    button:disabled {
-        background-color: #ccc;
-        cursor: not-allowed;
-    }
-    #fileInput {
-        border: 1px solid #ccc;
-        padding: 5px;
-        border-radius: 4px;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>NotPetya & Maersk — The $10 Billion Cyberweapon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #050505;
+    --panel: #0d0d0d;
+    --text: #ffffff;
+    --muted: #a0a0a0;
+    --accent: #ff2d2d;
+    --serif: 'Playfair Display', serif;
+    --sans: 'Inter', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.8;
+}
+
+/* Layout */
+.wrapper {
+    max-width: 1100px;
+    margin: auto;
+    padding: 80px 40px 200px;
+}
+
+/* Header */
+.header {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    margin-bottom: 80px;
+}
+
+.header h1 {
+    font-family: var(--serif);
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.subtitle {
+    font-size: 22px;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.header img {
+    width: 100%;
+    border-radius: 6px;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.8);
+}
+
+/* Section */
+.section-title {
+    font-family: var(--serif);
+    font-size: 36px;
+    margin: 120px 0 40px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 20px;
+}
+
+/* Hero image */
+.hero-image {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 80px;
+    box-shadow: 0 50px 160px rgba(0,0,0,0.9);
+}
+
+/* Article */
+.article {
+    max-width: 900px;
+    font-size: 20px;
+    color: var(--muted);
+}
+
+.article p {
+    margin-bottom: 40px;
+}
+
+/* Highlight */
+.highlight {
+    border-left: 4px solid var(--accent);
+    padding-left: 30px;
+    margin: 80px 0;
+    font-size: 24px;
+    color: white;
+}
+
+/* Quote */
+.quote {
+    font-family: var(--serif);
+    font-size: 28px;
+    color: #ddd;
+    margin: 100px 0;
+    text-align: center;
+}
+
+/* Timeline */
+.timeline {
+    border-left: 2px solid #222;
+    padding-left: 40px;
+    margin: 100px 0;
+}
+
+.timeline-item {
+    margin-bottom: 60px;
+}
+
+.timeline-item h3 {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.timeline-item p {
+    font-size: 18px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 200px;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Mobile */
+@media(max-width: 900px) {
+    .header { grid-template-columns: 1fr; }
+    .header h1 { font-size: 42px; }
+}
+</style>
 </head>
+
 <body>
 
-<h2>MP4 → MP3 Converter (FFmpeg WASM)</h2>
+<div class="wrapper">
 
-<input id="fileInput" type="file" accept="video/*"> 
-<button id="convertBtn">Convert</button>
+    <!-- HEADER -->
+    <div class="header">
+        <div>
+            <h1>NotPetya & Maersk:<br>The $10 Billion Cyberweapon</h1>
+            <div class="subtitle">
+                The most destructive cyberattack in history — a digital weapon disguised as ransomware that caused over $10 billion in global damage.
+            </div>
+        </div>
 
-<div id="progressBar">
-    <div id="progressFill"></div>
+        <!-- NOTPETYA IMAGE -->
+        <img src="https://imgs.search.brave.com/3z7KAGv2uNqE0gVqfRPWl1bTAR6WxUiqix__xVhcHPw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/c2xpZGVzaGFyZWNk/bi5jb20vc3NfdGh1/bWJuYWlscy90ZWFt/bm90cGV0eWEtMTgx/MjExMTYxNjE0LXRo/dW1ibmFpbC5qcGc_/d2lkdGg9NjQwJmhl/aWdodD02NDAmZml0/PWJvdW5kcw">
+    </div>
+
+    <!-- SECTION -->
+    <h2 class="section-title">Investigation Report</h2>
+
+    <!-- MAERSK IMAGE -->
+    <img class="hero-image" src="https://imgs.search.brave.com/4rfBRbBy636IAkunsafhi88aGEbIdhWE4PyB60WGesc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMuaXRuZXdzaW5m/by5jb20vbG1pL2Fy/dGljbGVzL2dyYW5k/ZS8wMDAwMDAwNTgy/MTEuanBn">
+
+    <!-- ARTICLE -->
+    <div class="article">
+
+        <p>
+        On June 27, 2017, Maersk’s global operations collapsed within minutes. Across offices, ports, and shipping terminals, screens flickered before displaying a chilling message: “Repairing file system on C:”.
+        </p>
+
+        <p>
+        Within moments, the true payload revealed itself. A destructive ransomware variant had begun wiping corporate networks across continents.
+        </p>
+
+        <div class="highlight">
+        76 port terminals. 48,000 laptops. 4,000 servers. One company brought to a standstill in under seven minutes.
+        </div>
+
+        <p>
+        This was NotPetya — a cyberweapon masquerading as ransomware. Its purpose was not financial extortion, but irreversible destruction.
+        </p>
+
+        <div class="quote">
+        “This was not a crime. This was an act of cyberwarfare.”
+        </div>
+
+        <p>
+        The malware entered Maersk’s network through a compromised Ukrainian accounting software update. Once inside, it spread laterally using stolen NSA exploits including EternalBlue.
+        </p>
+
+        <p>
+        Domain controllers were wiped. Active Directory collapsed. Global authentication failed. Ports were unable to process cargo. Ships sat idle.
+        </p>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <h3>June 27, 2017 — 11:30 AM UTC</h3>
+                <p>First infections detected in Ukraine.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>11:37 AM UTC</h3>
+                <p>Maersk headquarters in Copenhagen goes offline.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>11:45 AM UTC</h3>
+                <p>Global port terminals fail simultaneously.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>12:00 PM UTC</h3>
+                <p>Shipping operations worldwide halted.</p>
+            </div>
+
+        </div>
+
+        <p>
+        The company lost its booking systems, cargo tracking, billing platforms, and internal communications in less than an hour.
+        </p>
+
+        <p>
+        Recovery was only possible due to a single domain controller in Ghana that was offline during the attack because of a power outage.
+        </p>
+
+        <p>
+        That one machine became the digital seed from which Maersk rebuilt its entire global infrastructure.
+        </p>
+
+        <div class="highlight">
+        Total financial impact: Over $10 billion in global economic damage.
+        </div>
+
+        <p>
+        NotPetya reshaped how governments define cyberwarfare. It marked the first publicly acknowledged instance of a nation-state deploying a digital weapon against civilian infrastructure.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        Cyber Crimes Intelligence Unit — Global Incident Archive
+    </div>
+
 </div>
-<span id="progressPercent">0%</span>
-
-<p id="status">Status: Waiting for file</p>
-<pre id="log">FFmpeg Log:</pre>
-
-<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.7/dist/ffmpeg.min.js"></script>
-
-<script>
-  // --- FFmpeg Initialization (The only reliable method for public sites) ---
-  const { createFFmpeg, fetchFile } = FFmpeg;
-  
-  // CRITICAL: Explicitly set corePath to a known working public CDN.
-  const ffmpeg = createFFmpeg({ 
-      log: true,
-      corePath: 'https://unpkg.com/@ffmpeg/core@0.12.5/dist/ffmpeg-core.js',
-  });
-  
-  // --- Element Mapping ---
-  const fileInput = document.getElementById("fileInput");
-  const convertBtn = document.getElementById("convertBtn");
-  const statusEl = document.getElementById("status");
-  const logEl = document.getElementById("log");
-  const progressFill = document.getElementById("progressFill");
-  const progressPercent = document.getElementById("progressPercent");
-
-  // --- Event Handler: File Selection Feedback ---
-  fileInput.addEventListener("change", (e) => {
-    if (e.target.files.length > 0) {
-      const fileName = e.target.files[0].name;
-      statusEl.innerText = "Status: File selected ✔ " + fileName;
-      convertBtn.textContent = `Convert ${fileName.split('.').pop().toUpperCase()} to MP3`; 
-    } else {
-      statusEl.innerText = "Status: Waiting for file";
-      convertBtn.textContent = "Convert";
-    }
-  });
-
-  // --- Event Handler: Conversion Logic ---
-  convertBtn.addEventListener("click", async () => {
-    // 1. Input Check (Handles the case if the user clicks convert without a file)
-    if (fileInput.files.length === 0) {
-      alert("Please select a video file first.");
-      return;
-    }
-
-    const file = fileInput.files[0];
-    let outputFileName; 
-
-    // 2. Disable button and update status 
-    convertBtn.disabled = true; 
-    convertBtn.textContent = "Loading Engine...";
-    statusEl.innerText = "Status: Loading FFmpeg engine from CDN (This can take a few seconds)...";
-    logEl.textContent = "FFmpeg Log:\n";
-    progressFill.style.width = '0%';
-    progressPercent.textContent = '0%';
-
-    try {
-        // 3. Load FFmpeg Core
-        if (!ffmpeg.isLoaded()) {
-          await ffmpeg.load();
-        }
-
-        statusEl.innerText = "Status: Engine Loaded. Converting...";
-        convertBtn.textContent = "Converting...";
-
-        // 4. Write file and setup progress
-        ffmpeg.FS("writeFile", "input.mp4", await fetchFile(file));
-
-        ffmpeg.on('progress', ({ ratio }) => {
-            const percent = Math.round(ratio * 100);
-            progressFill.style.width = percent + '%';
-            progressPercent.textContent = percent + '%';
-        });
-
-        // 5. Run conversion command
-        outputFileName = file.name.replace(/\.[^/.]+$/, "") + ".mp3";
-        await ffmpeg.run("-i", "input.mp4", "-b:a", "128k", outputFileName); 
-
-        // 6. Download
-        const data = ffmpeg.FS("readFile", outputFileName);
-        const url = URL.createObjectURL(new Blob([data.buffer], { type: "audio/mpeg" }));
-        
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = outputFileName;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url); 
-
-        statusEl.innerText = `Status: Conversion Complete and Downloaded!`;
-        convertBtn.textContent = "Convert Complete!";
-        progressFill.style.width = '100%';
-        progressPercent.textContent = '100%';
-        
-    } catch (error) {
-        statusEl.innerText = "Status: FATAL ERROR. Conversion failed. Check console (F12).";
-        convertBtn.textContent = "Error: Try Again";
-        console.error("Conversion Error:", error);
-        logEl.textContent += "\n--- FATAL ERROR ---\n" + error.message + "\n";
-    } finally {
-        // 7. Cleanup and Reset
-        convertBtn.disabled = false;
-        
-        try {
-            ffmpeg.FS('unlink', 'input.mp4');
-            if (outputFileName) {
-                 ffmpeg.FS('unlink', outputFileName);
-            }
-        } catch (e) {
-            // Ignore cleanup errors
-        }
-    }
-  });
-
-  // --- FFmpeg Logger ---
-  ffmpeg.setLogger(({ message }) => {
-    logEl.textContent += message + "\n";
-    logEl.scrollTop = logEl.scrollHeight;
-  });
-</script>
 
 </body>
 </html>
